@@ -1,3 +1,7 @@
+**DEPRECATED - This document is outdated.**
+
+---------------------
+
 Piwik SDK for Android 
 
 Tracking Android apps using the Piwik Tracking SDK for Android
