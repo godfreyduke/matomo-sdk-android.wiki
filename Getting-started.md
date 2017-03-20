@@ -39,17 +39,8 @@ public class YourApplication extends Application {
     private Tracker mPiwikTracker;
 
     public synchronized Tracker getTracker() {
-        if (mPiwikTracker != null) {
-            return mPiwikTracker;
-        }
-
-        try {
-            mPiwikTracker = Piwik.getInstance(this).newTracker("http://your-piwik-domain.tld/piwik.php", 1);
-        } catch (MalformedURLException e) {
-            Log.w(Tracker.LOGGER_TAG, "url is malformed", e);
-            return null;
-        }
-
+        if (mPiwikTracker != null) return mPiwikTracker;
+        mPiwikTracker = Piwik.getInstance(this).newTracker(new TrackerConfig("http://your-piwik-domain.tld/piwik.php", 1));
         return mPiwikTracker;
     }
     //...
