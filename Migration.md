@@ -1,0 +1,54 @@
+# Migration
+
+Migration is something that is usually necessary when switching between major versions of the Piwik SDK for Android.
+
+## v1.0 to v2.0
+### Gradle
+
+Update from
+
+`compile 'org.piwik.sdk:piwik-sdk:1.0.2'`
+
+to
+
+`compile 'org.piwik.sdk:piwik-sdk:2.0.0'`.
+
+### Classes that moved
+#### TrackHelper
+
+TrackHelper moved from `org.piwik.sdk` to `org.piwik.sdk.extra` --- the new fully qualified name therefore becomes `org.piwik.sdk.extra.TrackHelper`
+
+### Methods that changed
+
+#### Creation of a new tracker
+
+Previously, you could add a new tracker by calling `Piwik.newTracker(String piwikUrl, int siteId)`.
+
+Now, you need to create a new TrackerConfig which you then supply to the method, like so:
+
+`Piwik.newTracker(new TrackerConfig("https://piwik.example.com", "4223", "DEFAULT_TRACKER"));`
+
+A `createDefault(String piwikUrl, int siteId)` method is available so that no tracker name has to be supplied. This shortens the previous call to:
+
+`Piwik.newTracker(TrackerConfig.createDefault("https://piwik.example.com", "4223"));`
+
+See: https://github.com/piwik/piwik-sdk-android/pull/157
+
+#### CustomVariables
+
+> CustomVariables have been deprecated.
+_See https://github.com/piwik/piwik-sdk-android/pull/148#issuecomment-277723478_
+
+#### Dry run (e.g. sandbox builds, debug mode)
+
+Instead of setting a flag on the Piwik instance by calling `Piwik.getInstance(this).setDryRun(true)`to enable dry run, you now supply your own list data structure to which the tracking calls are saved instead of being sent.
+
+For example, use: `piwikTracker.setDryRunTarget(debugBuild ? new ArrayList<Packet>() : null);`
+
+See: https://github.com/piwik/piwik-sdk-android/blob/master/piwik-sdk/src/main/java/org/piwik/sdk/Tracker.java#L542
+
+#### Opt-out
+
+The method for opting out moved from the `Piwik` class to the `Tracker` class.
+
+Therefore, e.g. `piwikTracker.getPiwik().setOptOut(true)` becomes `piwikTracker.setOptOut(true)`
