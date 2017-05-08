@@ -3,6 +3,7 @@
 Migration is something that is usually necessary when switching between major versions of the Piwik SDK for Android.
 
 ## v1.0 to v2.0
+Thanks to https://github.com/PattaFeuFeu for collecting these steps (https://github.com/piwik/piwik-sdk-android/issues/161).
 ### Gradle
 
 Update from
