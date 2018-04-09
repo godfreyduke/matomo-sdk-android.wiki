@@ -6,13 +6,7 @@ Migration is something that is usually necessary when switching between major ve
 Thanks to [Patrick Geselbracht](https://github.com/PattaFeuFeu) for collecting these steps ([#161](https://github.com/piwik/piwik-sdk-android/issues/161)).
 ### Gradle
 
-Update from
-
-`compile 'org.piwik.sdk:piwik-sdk:1.0.2'`
-
-to
-
-`compile 'org.piwik.sdk:piwik-sdk:2.0.0'`.
+From `compile 'org.piwik.sdk:piwik-sdk:1.0.2'` to `compile 'org.piwik.sdk:piwik-sdk:2.0.0'`.
 
 ### Classes that moved
 #### TrackHelper
@@ -55,7 +49,11 @@ The method for opting out moved from the `Piwik` class to the `Tracker` class.
 Therefore, e.g. `piwikTracker.getPiwik().setOptOut(true)` becomes `piwikTracker.setOptOut(true)`
 
 ## v2.0 to v3.0
+### Gradle
 
+From `compile 'org.piwik.sdk:piwik-sdk:2.0.0'` to `compile 'org.piwik.sdk:piwik-sdk:3.0.0'`.
+
+### Notes
 * TrackHelper.build() can now throw an exception if you supply bad arguments. Argument checking now happens when calling build() not before. There is now a TrackHelper.safelyWith(...) that silently ignores errors.
 * By default you can assume that a method does not return null unless it is explicitly annotated with @Nullable.
 * If you get weird build errors you might have to add this to your modules build.gradle. Embrace the lambdas it's officially supported since Android Studio 3.0 👍.
