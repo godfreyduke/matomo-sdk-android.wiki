@@ -57,3 +57,8 @@ From `compile 'org.piwik.sdk:piwik-sdk:2.0.0'` to `compile 'org.piwik.sdk:piwik-
 * TrackHelper.build() can now throw an exception if you supply bad arguments. Argument checking now happens when calling build() not before. There is now a TrackHelper.safelyWith(...) that silently ignores errors.
 * By default you can assume that a method does not return null unless it is explicitly annotated with @Nullable.
 * If you get weird build errors you might have to add this to your modules build.gradle. Embrace the lambdas it's officially supported since Android Studio 3.0 👍.
+
+## v3.0 to v4.0
+
+### Notes
+* The SDK no longer enforces how the API url has to look if you previously passed `http://your.server` the SDK appended `piwik.php`, this is no longer the case so you now have to pass the fully qualified URL, e.g. `http://your.server/piwik.php`.
