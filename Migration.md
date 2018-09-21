@@ -62,3 +62,11 @@ From `compile 'org.piwik.sdk:piwik-sdk:2.0.0'` to `compile 'org.piwik.sdk:piwik-
 
 ### Notes
 * The SDK no longer enforces how the API url has to look if you previously passed `http://your.server` the SDK appended `piwik.php`, this is no longer the case so you now have to pass the fully qualified URL, e.g. `http://your.server/piwik.php`.
+* Trackers are now build using `TrackerBuilder` and passing the `Piwik` instance.
+```java
+new TrackerBuilder("http://domain/piwik.php", 1, "Default Tracker).build(getPiwik())
+```
+The default tracker is now created with:
+```java
+TrackerBuilder.createDefault("http://domain/piwik.php",1).build(getPiwik())
+```
