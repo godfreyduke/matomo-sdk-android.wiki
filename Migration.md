@@ -61,12 +61,14 @@ From `compile 'org.piwik.sdk:piwik-sdk:2.0.0'` to `compile 'org.piwik.sdk:piwik-
 ## v3.0 to v4.0
 
 ### Notes
-* The SDK no longer enforces how the API url has to look if you previously passed `http://your.server` the SDK appended `piwik.php`, this is no longer the case so you now have to pass the fully qualified URL, e.g. `http://your.server/piwik.php`.
-* Trackers are now build using `TrackerBuilder` and passing the `Piwik` instance.
+* All instances of `Piwik` have been renamed to `Matomo`.
+* The package names have changed from `org.piwik.sdk` to `org.matomo.sdk`
+* The SDK no longer enforces how the API url has to look. If you previously passed `http://your.server` the SDK appended `piwik.php`, this is no longer the case so you now have to pass the fully qualified URL, e.g. `http://your.server/piwik.php`.
+* Trackers are now build using `TrackerBuilder` and passing the `Matomo` instance.
 ```java
-new TrackerBuilder("http://domain/piwik.php", 1, "Default Tracker).build(getPiwik())
+new TrackerBuilder("http://domain/matomo.php", 1, "Default Tracker).build(getMatomo())
 ```
 The default tracker is now created with:
 ```java
-TrackerBuilder.createDefault("http://domain/piwik.php",1).build(getPiwik())
+TrackerBuilder.createDefault("http://domain/matomo.php",1).build(getMatomo())
 ```
