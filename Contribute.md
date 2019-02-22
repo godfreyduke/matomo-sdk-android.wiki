@@ -12,28 +12,3 @@ All contributions are welcome. For something like fixing typos, just send a PR. 
 * Now you can visit this repository again and you can create a pull request from your feature branch against the master branch of the this repo
 * Explain your changes in the pull request, we can see what changed, but tell us why.
 * If your PR passes the travis-ci build and has no merge conflicts wait for someone with commit access to review your changes, otherwise fix the code and ensure the travis-ci build passes.
-
-## Build commands
-### Run tests
-```
-./gradlew clean assemble test 
-```
-* Tests report _./piwik-sdk/build/test-report/debug/index.html_
-
-### Check coverage
-```
-./gradlew clean assemble :piwik-sdk:jacocoTestReport :piwik-sdk:coveralls --info
-```
-* Coverage output _./piwik-sdk/build/reports/jacoco/jacocoTestReport/html/index.html_
-
-### Generate javadoc
-
-```
-./gradlew clean assemble :piwik-sdk:generateReleaseJavadoc
-```
-* Javadoc _./piwik-sdk/build/docs/javadoc/index.html_
-
-### Generate jar file
-```
-./gradlew clean assemble :piwik-sdk:makeJar
-```
