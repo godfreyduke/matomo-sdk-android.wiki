@@ -1,9 +1,8 @@
 # Advanced use
 ## Custom queries
-You should be able to use all common actions through the [TrackHelper](https://github.com/piwik/piwik-sdk-android/blob/master/piwik-sdk/src/main/java/org/piwik/sdk/extra/TrackHelper.java) utility, but in some instances you may want full control over what is send to the server.
+You should be able to use all common actions through the [TrackHelper](https://github.com/matomo/matomo-sdk-android/blob/master/matomo-sdk/src/main/java/org/matomo/sdk/extra/TrackHelper.java) utility, but in some instances you may want full control over what is send to the server.
 
-The base method for any event is
-[track](http://piwik.github.io/piwik-sdk-android/org/piwik/sdk/Tracker.html#track(org.piwik.sdk.TrackMe))
+The base method for any event is `track`.
 You can create your own `TrackMe` objects, set the parameters and hen send it.
 
 ```java
@@ -36,7 +35,7 @@ When there is more than one event in queue, dispatch is done using a POST reques
 
 ```java
 
-    private void initPiwik() {
+    private void initMatomo() {
       ...
         
         //set dispatcher to json gzip
@@ -47,7 +46,7 @@ When there is more than one event in queue, dispatch is done using a POST reques
 
 ```
 
-This feature must also be set on server-side using mod_deflate/APACHE or lua_zlib/NGINX ([lua_zlib](https://github.com/brimworks/lua-zlib) - [lua-nginx-module](https://github.com/openresty/lua-nginx-module/) - [inflate.lua samples](https://gist.github.com/davidcaste/05b2f9461ebe4a3bb3fc) - [inflate.lua simplified Piwik sample](https://github.com/piwik/piwik-sdk-android/pull/123)).
+This feature must also be set on server-side using mod_deflate/APACHE or lua_zlib/NGINX ([lua_zlib](https://github.com/brimworks/lua-zlib) - [lua-nginx-module](https://github.com/openresty/lua-nginx-module/) - [inflate.lua samples](https://gist.github.com/davidcaste/05b2f9461ebe4a3bb3fc) - [inflate.lua simplified Matomo sample](https://github.com/matomo/matomo-sdk-android/pull/123)).
 
 ## User ID
 Providing the `Tracker` with a user ID lets you connect data collected from multiple devices and multiple browsers for the same user. A user ID is typically a non empty unique string such as username, email address or UUID that uniquely identifies the user.
@@ -63,7 +62,7 @@ If you set a custom user ID, you must persist it make sure to set it each app in
 
 ## Modifying default parameters
 The Tracker has a method
-[getDefaultTrackMe](http://piwik.github.io/piwik-sdk-android/org/piwik/sdk/Tracker.html#getDefaultTrackMe())
+[getDefaultTrackMe](http://matomo.github.io/matomo-sdk-android/org/matomo/sdk/Tracker.html#getDefaultTrackMe())
 modifying the object returned by it will change the default values used with each `Tracker.track(...)` call. Note though that the Tracker will not overwrite any values you set on your own TrackMe object.
 
 If you need this consider making a ticket for it as this implementation details is subject to change.
