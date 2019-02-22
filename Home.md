@@ -1,3 +1,3 @@
-Welcome to the piwik-android-sdk wiki!
+Welcome to the matomo-android-sdk wiki!
 
 ### [Get started using the Matomo Tracking SDK for Android](https://github.com/matomo/matomo-sdk-android/wiki/Getting-started)
