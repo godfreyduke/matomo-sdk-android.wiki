@@ -14,10 +14,10 @@ dependencies {
     repositories {
         jcenter()
     }
-    compile 'org.matomo.sdk:matomo-sdk:VERSION'
+    implementation 'org.matomo.sdk:tracker:VERSION'
 }
 ```
-Replace `VERSION` with the latest release name, see [releases](https://github.com/matomo/matomo-sdk-android/releases) for the latest one.
+Replace `VERSION` with the latest release name, see [releases](https://github.com/matomo-org/matomo-sdk-android/releases) for the latest one.
 
 You can also build the sdk yourself from the source code and include it as jar/aar file. You might consider this if there are changes that have not yet been released.
 
